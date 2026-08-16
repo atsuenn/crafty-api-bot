@@ -94,11 +94,18 @@ async def start(ctx):
 
     await ctx.send("Starting...")
 
+
+
+
+
+
+
+
 #
-# Crafty API Bot commands
+# Crafty API Bot commands (activted via /)
 #
 
-@bot.tree.command(name="start", description="Starts server")
+@bot.tree.command(name="start", description="Starts the server")
 async def start_server(interaction: discord.Interaction):
     """Starts minecraft server by sending API request to your craft controller instance."""
     url = defaultURL + "action/start_server"
@@ -107,14 +114,43 @@ async def start_server(interaction: discord.Interaction):
 
     await interaction.response.send_message("Starting...")
 
-@bot.tree.command(name="stop", description="Stops server")
+@bot.tree.command(name="stop", description="Stops the server")
 async def start_server(interaction: discord.Interaction):
-    """Stops minecraft server by sending API request to your craft controller instance."""
+    """Stops minecraft server by sending API request to your crafty controller instance."""
     url = defaultURL + "action/stop_server"
 
     response = requests.post(url, headers=headers, verify=False)
 
     await interaction.response.send_message("Stopping...")
+
+@bot.tree.command(name="restart", description="Restarts the server")
+async def restart_server(interaction:discord.Interaction):
+    """Restarts the minecraft server by sending API request to your crafty controller instance"""
+    url = defaultURL + "action/restart_server"
+
+    response = requests.post(url, headers=headers, verify=False)
+
+    await interaction.response.send_message("Restarting...")
+
+@bot.tree.command(name="kill", description="Kills the server")
+async def kill_server(interaction:discord.Interaction):
+    """Kills the minecraft server by sending API request to your crafty controller instance"""
+    url = defaultURL + "action/kill_server"
+
+    response = requests.post(url, headers=headers, verify=False)
+
+    await interaction.response.send_message("Killing...")
+
+@bot.tree.command(name="updatexecutable", description="Updates the server executable (typically a .jar file)")
+async def update_executable(interaction:discord.Interaction):
+    """Updates the server executable by sending an API request to your crafty controller instance"""
+    url = defaultURL + "action/update_executable"
+
+
+    response = requests.post(url, headers=headers, verify=False)
+
+
+    await interaction.response.send_message("Updating...")
 
 @bot.tree.command(name="sendcommand", description="Send a terminal command to your server")
 async def send_command(interaction: discord.Interaction, cmd: str):
