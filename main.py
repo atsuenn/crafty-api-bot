@@ -115,7 +115,7 @@ async def start_server(interaction: discord.Interaction):
     await interaction.response.send_message("Starting...")
 
 @bot.tree.command(name="stop", description="Stops the server")
-async def start_server(interaction: discord.Interaction):
+async def stop_server(interaction: discord.Interaction):
     """Stops minecraft server by sending API request to your crafty controller instance."""
     url = defaultURL + "action/stop_server"
 
